@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UserAnswerGraderResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["level_range", "strengths", "fixes", "rewrite", "missing_expressions", "disclaimer"],
+  "properties": {
+    "level_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["low", "high"],
+      "properties": {
+        "low": { "enum": ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"] },
+        "high": { "enum": ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"] }
+      }
+    },
+    "strengths": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string", "minLength": 1 } },
+    "fixes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["point", "example"],
+        "properties": {
+          "point": { "type": "string", "minLength": 1 },
+          "example": { "type": "string" }
+        }
+      }
+    },
+    "rewrite": { "type": "string", "minLength": 1 },
+    "missing_expressions": { "type": "array", "maxItems": 5, "items": { "type": "string" } },
+    "disclaimer": { "const": "공식 점수가 아닌 연습용 추정치입니다." }
+  }
+}

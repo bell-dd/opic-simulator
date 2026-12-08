@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CleanupResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dry_run", "candidates"],
+  "properties": {
+    "dry_run": { "const": true },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "category", "reason", "size_bytes", "risk"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "category": { "enum": ["build-output", "template-leftover", "unused", "duplicate", "temp"] },
+          "reason": { "type": "string", "minLength": 1 },
+          "size_bytes": { "type": "integer", "minimum": 0 },
+          "risk": { "enum": ["low", "medium", "high"] }
+        }
+      }
+    }
+  }
+}

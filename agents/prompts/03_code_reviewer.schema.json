@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeReviewerResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "severity", "category", "confidence", "summary", "failure_scenario", "suggestion"],
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "severity": { "enum": ["high", "medium", "low"] },
+          "category": { "enum": ["bug", "security", "exam-rules", "tests", "duplication"] },
+          "confidence": { "enum": ["confirmed", "plausible"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "failure_scenario": { "type": "string", "minLength": 1 },
+          "suggestion": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
